@@ -5,12 +5,12 @@ const form=document.querySelector('#feedback-form');if(!form)return;
 form.noValidate=true;
 const main=document.querySelector('main'), fields=document.querySelector('#fields');
 main.querySelector(':scope > a')?.remove();
-main.querySelector('h1').textContent=t('El próximo Café empieza contigo.','The next Café starts with you.');
+main.querySelector('h1').textContent=t('El próximo Cafe Compute empieza contigo.','The next Cafe Compute starts with you.');
 main.querySelector('.intro').textContent=t('Lo bueno, lo difícil y lo que falta. Tu perspectiva ayuda a imaginar un mejor encuentro.','The good, the difficult, and what’s missing. Your perspective helps shape a better meetup.');
 main.querySelector('.intro').nextElementSibling.textContent=t('3 pasos cortos · Las críticas son bienvenidas · Fotos opcionales','3 short steps · Honest criticism welcome · Optional photos');
 const labels=[t('Sobre ti','About you'),t('Tu experiencia','Your experience'),t('Ideas y fotos','Ideas & photos'),t('Listo','Done')];
 const progress=document.createElement('nav');progress.className='progress';progress.setAttribute('aria-label',t('Progreso del formulario','Form progress'));progress.innerHTML='<ol>'+labels.map((x,i)=>'<li><span>'+(i+1)+'</span>'+x+'</li>').join('')+'</ol><div class="progress-track"><div></div></div>';form.before(progress);
-const titles=[t('Primero, nos presentamos.','First, a quick introduction.'),t('Cuéntanos cómo fue.','Tell us how it went.'),t('¿Algo más para el próximo Café?','Anything else for the next Café?')];
+const titles=[t('Primero, nos presentamos.','First, a quick introduction.'),t('Cuéntanos cómo fue.','Tell us how it went.'),t('¿Algo más para el próximo Cafe Compute?','Anything else for the next Cafe Compute?')];
 const hints=[t('Estos datos son obligatorios. Tu email ya está verificado.','These fields are required. Your email is already verified.'),t('No necesitas una experiencia positiva para responder. Cada perspectiva cuenta.','Your experience doesn’t need to be positive. Every perspective counts.'),t('Todo en este paso es opcional. Puedes terminar sin añadir nada.','Everything in this step is optional. You can finish without adding anything.')];
 const sections=titles.map((title,i)=>{const s=document.createElement('section');s.className='step';s.innerHTML='<p class="step-kicker">'+t('PASO ','STEP ')+(i+1)+' / 3</p><h2 tabindex="-1">'+title+'</h2><p class="step-hint">'+hints[i]+'</p>';return s;});
 for(const id of ['name','email','affiliation','role']){const el=document.getElementById(id);if(el)sections[0].append(el.closest('.field'));}
