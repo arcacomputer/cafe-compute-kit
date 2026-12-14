@@ -18,5 +18,5 @@
   "export:private":"node scripts/export-private.mjs"
  },
  "dependencies":{"@neondatabase/serverless":"1.0.2","pg":"8.16.3"},
- "devDependencies":{"wrangler":"4.151.2","playwright":"1.64.1","@axe-core/playwright":"4.14.0"}
+ "devDependencies":{"wrangler":"4.173.1","playwright":"1.64.1","@axe-core/playwright":"4.14.0"}
 }

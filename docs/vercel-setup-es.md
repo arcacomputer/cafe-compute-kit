@@ -54,7 +54,7 @@ Importa el mismo repositorio revisado **dos veces**, con nombres claramente dife
 | Output Directory | `vercel/empty-public` | `public` relativo a su raíz |
 | Duración máxima configurada | 60 segundos | 30 segundos |
 
-No uses `installCommand:node --version` de la alternativa estática: las funciones necesitan dependencias del lockfile raíz. Revisa logs de instalación/build para workspaces y versiones fijadas, incluido `@vercel/functions@3.10.1` y la versión Neon del lockfile. No ejecutes migraciones/seeds durante build. Confirma que ajustes y archivo seleccionado coincidan: `vercel.json` sobrescribe ajustes relevantes del dashboard.[3][8]
+No uses `installCommand:node --version` de la alternativa estática: las funciones necesitan dependencias del lockfile raíz. Revisa logs de instalación/build para workspaces y versiones fijadas, incluido `@vercel/functions@3.13.0` y la versión Neon del lockfile. No ejecutes migraciones/seeds durante build. Confirma que ajustes y archivo seleccionado coincidan: `vercel.json` sobrescribe ajustes relevantes del dashboard.[3][8]
 
 **Fuentes fuera de la raíz del sender: obligatorio.** En sus ajustes Root Directory activa **Include source files outside of the Root Directory in the Build Step** o el ajuste equivalente de inclusión de fuentes monorepo. El API importa `../../sender.mjs` y este usa módulos compartidos `apps/feedback` y Neon. Lee de nuevo el ajuste e inspecciona el trace/bundle final: guardar el checkbox no prueba inclusión. Desactiva el salto de proyectos no afectados si pudiera ignorar cambios compartidos fuera del paquete sender. Si faltan imports, detente; no copies la clave de correo al principal para resolverlo. Esta guía no ha probado inclusión/trazado en un build real Vercel.
 

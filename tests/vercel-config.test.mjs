@@ -16,12 +16,12 @@ test('Vercel projects route before filesystem with private compiled assets and i
  assert.match(entry,/env:projectMainEnv\(process.env\)/);
  assert.doesNotMatch(entry,/AGENTMAIL_SEND_KEY|X-Forwarded-Host|X-Original|searchParams/);
  const root=await json('package.json'),senderPackage=await json('vercel/sender-project/package.json');
- assert.equal(root.dependencies['@vercel/functions'],'3.10.1');
+ assert.equal(root.dependencies['@vercel/functions'],'3.13.0');
  assert.ok(root.workspaces.includes('vercel/sender-project'));
  assert.equal(senderPackage.dependencies['@cafe-compute-kit/feedback'],'0.1.0');
  assert.equal(root.scripts['build:vercel'],'node vercel/build.mjs');
  assert.equal((await json('apps/feedback/package.json')).engines.node,'>=22.22.2 <23');
  const lock=await json('package-lock.json');
- assert.equal(lock.packages['node_modules/@vercel/functions'].version,'3.10.1');
+ assert.equal(lock.packages['node_modules/@vercel/functions'].version,'3.13.0');
  assert.equal(lock.packages['vercel/sender-project'].name,'@cafe-compute-kit/vercel-sender');
 });

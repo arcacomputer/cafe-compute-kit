@@ -12,5 +12,5 @@ test('every advertised app script exists and tooling pins match the root contrac
  const p=JSON.parse(await readFile(new URL('./package.json',import.meta.url)));
  assert.equal(p.name,'@cafe-compute-kit/feedback');for(const key of ['build','test:unit','test:postgres','test:browser'])assert.equal(typeof p.scripts[key],'string');
  for(const command of Object.values(p.scripts)){for(const x of command.matchAll(/scripts\/[a-z-]+\.mjs/g))await readFile(new URL(x[0],import.meta.url));}
- assert.equal(p.devDependencies.wrangler,'4.151.2');assert.equal(p.devDependencies.playwright,'1.64.1');
+ assert.equal(p.devDependencies.wrangler,'4.173.1');assert.equal(p.devDependencies.playwright,'1.64.1');
 });

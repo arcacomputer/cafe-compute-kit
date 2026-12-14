@@ -26,13 +26,28 @@
     "deploy": "wrangler deploy --config wrangler.jsonc"
   },
   "dependencies": {
-    "@vercel/functions": "3.10.1"
+    "@vercel/functions": "3.13.0"
   },
   "devDependencies": {
-    "@vercel/build-utils": "14.22.0",
-    "@vercel/node": "25.0.0",
+    "@vercel/build-utils": "15.13.0",
+    "@vercel/node": "40.0.0",
     "axe-core": "4.14.0",
     "playwright": "1.64.1",
-    "wrangler": "4.151.2"
+    "wrangler": "4.173.1"
+  },
+  "overrides": {
+    "@vercel/node": {
+      "path-to-regexp": "6.3.0",
+      "undici": "6.29.2"
+    },
+    "@vercel/static-config": {
+      "ajv": "8.20.0"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "8.1.8"
+    },
+    "tsx": {
+      "esbuild": "0.28.2"
+    }
   }
 }
